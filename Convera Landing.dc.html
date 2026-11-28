@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#e5ecef;color:#23292c;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#23292c;text-decoration:none}
+a:hover{color:#e6732f}
+*{box-sizing:border-box}
+@keyframes cvPulse{0%,100%{opacity:1}50%{opacity:.35}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#e5ecef">
+
+<header style="position:sticky;top:0;z-index:20;background:rgba(229,236,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid #cfd9de">
+  <div style="max-width:1200px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+    <a href="#top" style="display:flex;align-items:center;gap:10px">
+      <img src="assets/convera-logo.png" alt="Convera" style="width:34px;height:34px;display:block">
+      <span style="font-size:24px;font-weight:700;letter-spacing:-0.03em;color:#23292c">Convera<span style="color:#e6732f">.</span></span>
+    </a>
+    <nav style="display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);flex-wrap:wrap;white-space:nowrap">
+      <a href="#masalah" style="font-size:15px;font-weight:500">Masalah</a>
+      <a href="#cara-kerja" style="font-size:15px;font-weight:500">Cara Kerja</a>
+      <a href="#fitur" style="font-size:15px;font-weight:500">Fitur</a>
+      <a href="#harga" style="font-size:15px;font-weight:500">Harga</a>
+      <a href="#faq" style="font-size:15px;font-weight:500">FAQ</a>
+      <a href="#harga" style="display:flex;align-items:center;gap:14px;padding:12px 20px;border:1px solid #9fb0b8;border-radius:8px;font-size:15px;font-weight:600;white-space:nowrap;flex-shrink:0" style-hover="background:#23292c;color:#ffffff;border-color:#23292c">Coba Gratis <span>↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<section id="top" style="max-width:1200px;margin:0 auto;padding:96px 24px 88px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:56px;align-items:center">
+  <div style="display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;align-items:center;gap:10px;font-family:'DM Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase">
+      <span style="width:8px;height:8px;border-radius:50%;background:#e6732f"></span>Conversion Chat Platform
+    </div>
+    <h1 style="margin:0;font-size:clamp(44px,6.4vw,84px);line-height:.98;letter-spacing:-0.045em;font-weight:700;text-wrap:balance">Chat jadi data.<br>Iklan jadi <span style="color:#e6732f">lebih tepat.</span></h1>
+    <p style="margin:0;max-width:520px;font-size:19px;line-height:1.65;color:#4c575d;text-wrap:pretty">Convera menarik percakapan dari WhatsApp dan platform chat lain, lalu mengirim sinyal pembeli ke Meta Ads secara otomatis. Algoritma belajar dari customer yang benar-benar membeli.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="#harga" style="display:flex;align-items:center;gap:28px;padding:20px 28px;background:#ec7a35;color:#23292c;border-radius:8px;font-size:16px;font-weight:600;white-space:nowrap;flex-shrink:0" style-hover="background:#d9661f;color:#23292c">Mulai trial 14 hari <span>↗</span></a>
+      <a href="#cara-kerja" style="display:flex;align-items:center;white-space:nowrap;flex-shrink:0;padding:20px 28px;border:1px solid #9fb0b8;border-radius:8px;font-size:16px;font-weight:600" style-hover="background:#ffffff">Lihat cara kerja</a>
+    </div>
+    <div style="display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:#4c575d">
+      <span>✓ Tanpa coding</span><span>✓ Tanpa CRM</span><span>✓ Trial 14 hari saat buat akun</span>
+    </div>
+  </div>
+
+  <div style="position:relative">
+    <div style="background:#ffffff;border-radius:16px;box-shadow:0 30px 60px -30px rgba(35,41,44,.35);overflow:hidden">
+      <div style="display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid #e5ecef">
+        <span style="width:10px;height:10px;border-radius:50%;background:#dfe5e8"></span><span style="width:10px;height:10px;border-radius:50%;background:#dfe5e8"></span><span style="width:10px;height:10px;border-radius:50%;background:#dfe5e8"></span>
+        <span style="margin-left:10px;font-family:'DM Mono',monospace;font-size:11px;color:#7b878d">app.convera.id / dashboard</span>
+      </div>
+      <div style="padding:20px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+          <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+            <div style="background:#f3f6f7;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px">
+              <span style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#7b878d">{{ k.label }}</span>
+              <span style="font-size:26px;font-weight:700;letter-spacing:-0.03em">{{ k.value }}</span>
+              <span style="font-size:12px;color:#3f8a5a;font-weight:500">{{ k.delta }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 2px 10px">
+            <span style="font-size:13px;font-weight:600">Event terkirim ke Meta</span>
+            <span style="display:flex;align-items:center;gap:6px;font-size:11px;color:#3f8a5a;font-weight:600">{{ liveDot }} Live</span>
+          </div>
+          <sc-for list="{{ events }}" as="e" hint-placeholder-count="3">
+            <div style="display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 2px;border-top:1px solid #edf1f3">
+              <span style="font-family:'DM Mono',monospace;font-size:10px;font-weight:500;padding:4px 8px;border-radius:5px;background:#fdeee4;color:#a8501b">{{ e.type }}</span>
+              <span style="font-size:13px;color:#4c575d">{{ e.who }}</span>
+              <span style="font-size:11px;color:#7b878d">{{ e.time }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<section style="border-top:1px solid #cfd9de;border-bottom:1px solid #cfd9de">
+  <div style="max-width:1200px;margin:0 auto;padding:24px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;justify-content:space-between">
+    <span style="font-size:13px;color:#4c575d">Menarik percakapan dari</span>
+    <div style="display:flex;gap:36px;flex-wrap:wrap;font-size:16px;font-weight:600;color:#5a666c">
+      <span>WhatsApp</span><span>WhatsApp Business API</span><span>Instagram DM</span><span>Messenger</span>
+    </div>
+  </div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:96px 24px 0;display:flex;flex-direction:column;gap:40px">
+  <div style="display:flex;flex-direction:column;gap:20px;max-width:760px">
+    <div style="display:flex;align-items:center;gap:10px;font-family:'DM Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase"><span style="width:8px;height:8px;border-radius:50%;background:#e6732f"></span>Keunggulan Convera</div>
+    <h2 style="margin:0;font-size:clamp(34px,4.4vw,56px);line-height:1.04;letter-spacing:-0.04em;font-weight:700;text-wrap:balance">Empat hal yang langsung Anda rasakan.</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px">
+    <div style="background:#23292c;color:#f2f5f6;border-radius:14px;padding:30px 28px;display:flex;flex-direction:column;gap:16px">
+      <span style="font-family:'DM Mono',monospace;font-size:13px;font-weight:500;color:#ec7a35">01</span>
+      <h3 style="margin:0;font-size:24px;line-height:1.15;letter-spacing:-0.03em;font-weight:700">Ads Optimization</h3>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:#bfcad0">Meta mengoptimasi iklan berdasarkan pembeli nyata dari chat, bukan sekadar klik.</p>
+    </div>
+    <div style="background:#23292c;color:#f2f5f6;border-radius:14px;padding:30px 28px;display:flex;flex-direction:column;gap:16px">
+      <span style="font-family:'DM Mono',monospace;font-size:13px;font-weight:500;color:#ec7a35">02</span>
+      <h3 style="margin:0;font-size:24px;line-height:1.15;letter-spacing:-0.03em;font-weight:700">Budget Maintenance</h3>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:#bfcad0">Harga iklan jadi lebih murah karena budget tidak terbuang ke prospek yang tidak membeli.</p>
+    </div>
+    <div style="background:#23292c;color:#f2f5f6;border-radius:14px;padding:30px 28px;display:flex;flex-direction:column;gap:16px">
+      <span style="font-family:'DM Mono',monospace;font-size:13px;font-weight:500;color:#ec7a35">03</span>
+      <h3 style="margin:0;font-size:24px;line-height:1.15;letter-spacing:-0.03em;font-weight:700">Targeted Audience</h3>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:#bfcad0">Iklan menjangkau lebih banyak orang yang mirip dengan customer terbaik Anda.</p>
+    </div>
+    <div style="background:#23292c;color:#f2f5f6;border-radius:14px;padding:30px 28px;display:flex;flex-direction:column;gap:16px">
+      <span style="font-family:'DM Mono',monospace;font-size:13px;font-weight:500;color:#ec7a35">04</span>
+      <h3 style="margin:0;font-size:24px;line-height:1.15;letter-spacing:-0.03em;font-weight:700">Monitoring Real-time</h3>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:#bfcad0">Pantau lead, closing, dan performa setiap iklan langsung dari satu dashboard.</p>
+    </div>
+  </div>
+</section>
+
+<section id="masalah" style="max-width:1200px;margin:0 auto;padding:112px 24px;display:flex;flex-direction:column;gap:56px">
+  <div style="display:flex;flex-direction:column;gap:20px;max-width:760px">
+    <div style="display:flex;align-items:center;gap:10px;font-family:'DM Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase"><span style="width:8px;height:8px;border-radius:50%;background:#e6732f"></span>Masalah</div>
+    <h2 style="margin:0;font-size:clamp(34px,4.4vw,56px);line-height:1.04;letter-spacing:-0.04em;font-weight:700;text-wrap:balance">Penjualan terjadi di chat. Meta hanya melihat klik.</h2>
+    <p style="margin:0;font-size:18px;line-height:1.65;color:#4c575d;text-wrap:pretty">Bagi UMKM yang closing lewat WhatsApp, Meta tidak pernah tahu siapa yang akhirnya membeli. Akibatnya algoritma mengoptimasi ke orang yang sekadar bertanya.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px">
+    <sc-for list="{{ problems }}" as="p" hint-placeholder-count="3">
+      <div style="background:#ffffff;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:14px">
+        <span style="font-family:'DM Mono',monospace;font-size:13px;color:#e6732f;font-weight:500">{{ p.n }}</span>
+        <h3 style="margin:0;font-size:21px;letter-spacing:-0.02em;font-weight:700">{{ p.title }}</h3>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:#4c575d">{{ p.body }}</p>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section style="background:#23292c;color:#f2f5f6">
+  <div style="max-width:1200px;margin:0 auto;padding:112px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div style="display:flex;align-items:center;gap:10px;font-family:'DM Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#f2f5f6"><span style="width:8px;height:8px;border-radius:50%;background:#ec7a35"></span>Solusi</div>
+      <h2 style="margin:0;font-size:clamp(34px,4.4vw,56px);line-height:1.04;letter-spacing:-0.04em;font-weight:700;text-wrap:balance">Convera menghubungkan chat Anda dengan <span style="color:#ec7a35">algoritma Meta.</span></h2>
+      <p style="margin:0;font-size:18px;line-height:1.65;color:#bfcad0;text-wrap:pretty">Setiap percakapan dibaca, diberi skor kualitas oleh AI, lalu dikirim sebagai conversion event melalui Meta Conversions API. Semuanya berjalan otomatis di belakang layar.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{ solutionPoints }}" as="s" hint-placeholder-count="3">
+        <div style="display:flex;align-items:center;gap:16px;padding:20px 22px;border:1px solid #3a4448;border-radius:12px">
+          <span style="width:28px;height:28px;border-radius:50%;background:#ec7a35;color:#23292c;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0">✓</span>
+          <span style="font-size:17px;font-weight:500">{{ s }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="cara-kerja" style="max-width:1200px;margin:0 auto;padding:112px 24px;display:flex;flex-direction:column;gap:56px">
+  <div style="display:flex;flex-direction:column;gap:20px;max-width:760px">
+    <div style="display:flex;align-items:center;gap:10px;font-family:'DM Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase"><span style="width:8px;height:8px;border-radius:50%;background:#e6732f"></span>Cara Kerja</div>
+    <h2 style="margin:0;font-size:clamp(34px,4.4vw,56px);line-height:1.04;letter-spacing:-0.04em;font-weight:700;text-wrap:balance">Pasang sekali. Sisanya berjalan sendiri.</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;border-top:1px solid #b9c7cd">
+    <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+      <div style="padding:28px 24px 8px 0;display:flex;flex-direction:column;gap:12px">
+        <span style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.14em;color:#e6732f">LANGKAH {{ st.n }}</span>
+        <h3 style="margin:0;font-size:22px;letter-spacing:-0.02em;font-weight:700">{{ st.title }}</h3>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:#4c575d">{{ st.body }}</p>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="fitur" style="background:#f3f6f7;border-top:1px solid #cfd9de;border-bottom:1px solid #cfd9de">
+  <div style="max-width:1200px;margin:0 auto;padding:112px 24px;display:flex;flex-direction:column;gap:56px">
+    <div style="display:flex;flex-direction:column;gap:20px;max-width:760px">
+      <div style="display:flex;align-items:center;gap:10px;font-family:'DM Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase"><span style="width:8px;height:8px;border-radius:50%;background:#e6732f"></span>Fitur</div>
+      <h2 style="margin:0;font-size:clamp(34px,4.4vw,56px);line-height:1.04;letter-spacing:-0.04em;font-weight:700;text-wrap:balance">Semua yang dibutuhkan untuk iklan yang belajar.</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
+      <sc-for list="{{ features }}" as="f" hint-placeholder-count="6">
+        <div style="background:#ffffff;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:12px" style-hover="box-shadow:0 18px 36px -24px rgba(35,41,44,.4)">
+          <span style="width:40px;height:40px;border-radius:10px;background:#fdeee4;color:#e6732f;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:13px;font-weight:500">{{ f.n }}</span>
+          <h3 style="margin:0;font-size:19px;letter-spacing:-0.02em;font-weight:700">{{ f.title }}</h3>
+          <p style="margin:0;font-size:15px;line-height:1.6;color:#4c575d">{{ f.body }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:112px 24px;display:flex;flex-direction:column;gap:56px">
+  <div style="display:flex;flex-direction:column;gap:20px;max-width:760px">
+    <div style="display:flex;align-items:center;gap:10px;font-family:'DM Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase"><span style="width:8px;height:8px;border-radius:50%;background:#e6732f"></span>Perbandingan</div>
+    <h2 style="margin:0;font-size:clamp(34px,4.4vw,56px);line-height:1.04;letter-spacing:-0.04em;font-weight:700;text-wrap:balance">Perbedaannya terasa di laporan iklan.</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px">
+    <div style="border:1px solid #b9c7cd;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:20px">
+      <h3 style="margin:0;font-size:22px;font-weight:700;color:#5a666c">Tanpa Convera</h3>
+      <sc-for list="{{ without }}" as="w" hint-placeholder-count="4">
+        <div style="display:flex;gap:14px;align-items:baseline;font-size:16px;line-height:1.5;color:#4c575d"><span style="color:#9fb0b8;font-weight:700">✕</span><span>{{ w }}</span></div>
+      </sc-for>
+    </div>
+    <div style="background:#ffffff;border:2px solid #ec7a35;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:20px">
+      <h3 style="margin:0;font-size:22px;font-weight:700">Dengan Convera</h3>
+      <sc-for list="{{ withC }}" as="w" hint-placeholder-count="4">
+        <div style="display:flex;gap:14px;align-items:baseline;font-size:16px;line-height:1.5"><span style="color:#e6732f;font-weight:700">✓</span><span>{{ w }}</span></div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="harga" style="background:#23292c;color:#f2f5f6">
+  <div style="max-width:1200px;margin:0 auto;padding:112px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div style="display:flex;align-items:center;gap:10px;font-family:'DM Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase"><span style="width:8px;height:8px;border-radius:50%;background:#ec7a35"></span>Harga</div>
+      <h2 style="margin:0;font-size:clamp(34px,4.4vw,56px);line-height:1.04;letter-spacing:-0.04em;font-weight:700;text-wrap:balance">Bayar sesuai jumlah iklan yang Anda lacak.</h2>
+      <p style="margin:0;font-size:18px;line-height:1.65;color:#bfcad0;text-wrap:pretty">Mulai dari satu iklan, tambah kapan saja. Setiap akun baru langsung mendapat trial 14 hari dengan akses penuh.</p>
+    </div>
+    <div style="background:#ffffff;color:#23292c;border-radius:18px;padding:36px;display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <span style="font-size:18px;font-weight:700">Convera</span>
+        <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;padding:6px 10px;border-radius:6px;background:#fdeee4;color:#a8501b">TRIAL 14 HARI</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="font-size:14px;color:#5a666c">Mulai dari</span>
+        <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:52px;font-weight:700;letter-spacing:-0.04em">Rp150.000</span><span style="font-size:16px;color:#5a666c">/ iklan</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;padding-top:20px;border-top:1px solid #e5ecef">
+        <sc-for list="{{ priceItems }}" as="pi" hint-placeholder-count="5">
+          <div style="display:flex;gap:12px;align-items:baseline;font-size:15px;line-height:1.5"><span style="color:#e6732f;font-weight:700">✓</span><span>{{ pi }}</span></div>
+        </sc-for>
+      </div>
+      <a href="#top" style="display:flex;align-items:center;justify-content:space-between;padding:20px 26px;background:#ec7a35;color:#23292c;border-radius:8px;font-size:16px;font-weight:600" style-hover="background:#d9661f;color:#23292c">Buat akun &amp; mulai trial <span>↗</span></a>
+      <span style="font-size:13px;color:#5a666c">Tanpa kartu kredit saat trial.</span>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="max-width:880px;margin:0 auto;padding:112px 24px;display:flex;flex-direction:column;gap:48px">
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;align-items:center;gap:10px;font-family:'DM Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase"><span style="width:8px;height:8px;border-radius:50%;background:#e6732f"></span>FAQ</div>
+    <h2 style="margin:0;font-size:clamp(34px,4.4vw,56px);line-height:1.04;letter-spacing:-0.04em;font-weight:700">Pertanyaan umum</h2>
+  </div>
+  <div style="display:flex;flex-direction:column;border-top:1px solid #b9c7cd">
+    <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="6">
+      <div style="border-bottom:1px solid #b9c7cd">
+        <button onClick="{{ q.toggle }}" style="width:100%;background:none;border:none;padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;font-family:inherit;font-size:18px;font-weight:600;color:#23292c;cursor:pointer" style-hover="color:#e6732f">
+          <span>{{ q.q }}</span><span style="font-size:22px;font-weight:400;color:#e6732f;flex-shrink:0">{{ q.icon }}</span>
+        </button>
+        <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+          <p style="margin:0;padding:0 48px 26px 0;font-size:16px;line-height:1.65;color:#4c575d;text-wrap:pretty">{{ q.a }}</p>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<footer style="border-top:1px solid #cfd9de">
+  <div style="max-width:1200px;margin:0 auto;padding:36px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:10px">
+      <img src="assets/convera-logo.png" alt="" style="width:26px;height:26px;display:block">
+      <span style="font-size:18px;font-weight:700;letter-spacing:-0.03em">Convera<span style="color:#e6732f">.</span></span>
+    </div>
+    <span style="font-size:13px;color:#5a666c">© 2026 Convera · Produk dari dicodinginAJA.</span>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;faqOpenFirst&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { open: 0 };
+  componentDidMount() { if (this.props.faqOpenFirst === false) this.setState({ open: -1 }); }
+  renderVals() {
+    const faqData = [
+      ['Platform chat apa saja yang didukung?', 'WhatsApp (aplikasi biasa maupun Business API), Instagram DM, serta Messenger. Platform lain akan terus ditambahkan.'],
+      ['Apakah saya perlu developer atau coding?', 'Tidak. Hubungkan akun Meta Ads dan nomor WhatsApp Anda, Convera langsung berjalan. Rata-rata selesai dalam hitungan menit.'],
+      ['Bagaimana sistem harga per iklan bekerja?', 'Anda membayar mulai Rp150.000 untuk setiap iklan yang dilacak Convera. Tambah atau kurangi jumlah iklan kapan saja sesuai kebutuhan.'],
+      ['Apa yang didapat saat trial 14 hari?', 'Akses penuh ke semua fitur sejak akun dibuat, tanpa kartu kredit. Setelah trial, Anda bebas memilih lanjut atau berhenti.'],
+      ['Apakah isi chat customer saya aman?', 'Convera hanya memproses sinyal yang dibutuhkan untuk menilai kualitas lead. Data dienkripsi dan tidak pernah dijual ke pihak ketiga.'],
+      ['Apakah ini sesuai kebijakan Meta?', 'Ya. Convera mengirim data melalui Meta Conversions API, jalur resmi yang direkomendasikan Meta untuk data konversi server-side.']
+    ];
+    return {
+      liveDot: React.createElement('span', { style: { width: 7, height: 7, borderRadius: '50%', background: '#3f8a5a', animation: 'cvPulse 1.6s ease-in-out infinite', display: 'inline-block' } }),
+      kpis: [
+        { label: 'Purchase', value: '1.284', delta: '+46% bulan ini' },
+        { label: 'Lead Score', value: '8.4/10', delta: 'Kualitas tinggi' },
+        { label: 'Cost / Result', value: 'Rp21K', delta: '−38% lebih hemat' },
+        { label: 'ROAS', value: '3.9x', delta: 'naik dari 1.6x' }
+      ],
+      events: [
+        { type: 'Purchase', who: 'Dewi K. · Rp320.000', time: '3 dtk' },
+        { type: 'Lead', who: 'Andi P. · Skor 9.0', time: '11 dtk' },
+        { type: 'Checkout', who: 'Maya S. · Instagram DM', time: '24 dtk' }
+      ],
+      problems: [
+        { n: '01', title: 'Biaya per hasil terus naik', body: 'Meta mengirim audiens yang suka bertanya, bukan yang siap membeli.' },
+        { n: '02', title: 'Budget habis tanpa closing', body: 'Iklan terus berjalan ke prospek yang tidak pernah bertransaksi.' },
+        { n: '03', title: 'Tidak tahu iklan mana yang laku', body: 'Keputusan scale atau stop iklan hanya berdasarkan tebakan.' }
+      ],
+      solutionPoints: ['Tarik chat dari WhatsApp & platform lain', 'AI menilai kualitas setiap lead', 'Kirim event ke Meta secara otomatis, 24 jam'],
+      steps: [
+        { n: '01', title: 'Hubungkan akun', body: 'Sambungkan Meta Ads dan nomor WhatsApp atau akun chat Anda.' },
+        { n: '02', title: 'Chat masuk', body: 'Customer klik iklan dan mulai percakapan seperti biasa.' },
+        { n: '03', title: 'AI membaca intent', body: 'Convera menilai kualitas lead dan mendeteksi closing.' },
+        { n: '04', title: 'Meta belajar', body: 'Event terkirim, algoritma mencari lebih banyak pembeli serupa.' }
+      ],
+      features: [
+        { n: '01', title: 'Multi-platform chat', body: 'WhatsApp, Instagram DM, dan Messenger dalam satu alur pelacakan.' },
+        { n: '02', title: 'AI Lead Scoring', body: 'Setiap lead diberi skor 0–10 berdasarkan isi percakapan.' },
+        { n: '03', title: 'Meta Conversions API', body: 'Data dikirim server-side, aman dari ad blocker dan batasan iOS.' },
+        { n: '04', title: 'Atribusi per iklan', body: 'Lihat iklan mana yang menghasilkan closing, bukan sekadar klik.' },
+        { n: '05', title: 'Dashboard real time', body: 'Pantau lead, purchase, dan ROAS bergerak langsung.' },
+        { n: '06', title: 'Multi bisnis', body: 'Kelola beberapa brand atau toko dalam satu akun.' }
+      ],
+      without: ['Meta hanya tahu siapa yang klik', 'Optimasi berdasarkan data tidak lengkap', 'Sulit scale tanpa biaya membengkak', 'Laporan iklan tidak mencerminkan penjualan'],
+      withC: ['Meta tahu siapa yang benar-benar membeli', 'Optimasi akurat ke pembeli nyata', 'Budget lebih efisien di setiap iklan', 'ROAS naik dan siap di-scale'],
+      priceItems: ['Pelacakan WhatsApp, Instagram DM & Messenger', 'Meta Conversions API server-side', 'AI Lead Scoring & atribusi per iklan', 'Dashboard real time & multi bisnis', 'Support via WhatsApp'],
+      faqs: faqData.map(([q, a], i) => {
+        const open = this.state.open === i;
+        return { q, a, open, icon: open ? '−' : '+', toggle: () => this.setState({ open: open ? -1 : i }) };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>
